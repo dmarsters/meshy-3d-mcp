@@ -1,0 +1,79 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "meshy-3d-mcp"
+version = "1.0.0"
+description = "MCP server bridging Orbit Composer morphospace navigation to Meshy Text-to-3D API"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Dal Marsters" },
+]
+keywords = [
+    "mcp",
+    "meshy",
+    "3d",
+    "text-to-3d",
+    "morphospace",
+    "orbit-composer",
+    "generative-art",
+    "catastrophe-theory",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "fastmcp>=2.3.0,<3",
+    "httpx>=0.27.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "respx>=0.21",       # httpx mocking for API tests
+    "ruff>=0.4",
+]
+
+[project.scripts]
+meshy-3d-mcp = "meshy_3d_mcp_server:mcp.run"
+
+[project.urls]
+Homepage = "https://github.com/dmarsters/meshy-3d-mcp"
+Repository = "https://github.com/dmarsters/meshy-3d-mcp"
+Issues = "https://github.com/dmarsters/meshy-3d-mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+include = [
+    "meshy_3d_mcp_server.py",
+    "prompt_distillation.py",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = ["E501"]  # line length handled by formatter
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
